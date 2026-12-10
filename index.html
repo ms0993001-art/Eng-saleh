@@ -396,7 +396,11 @@ $('sendNote').onclick = async () => {
   $('sendNote').disabled = false;
 };
 $('skip').onclick = () => go(1);
-
+send({
+  type: 'زياره',
+  device: /Mobi|Android|iphone/i.test(nevigator.userAgent)? 'موبايل' : 'كمبيوتر',
+  browser: nevigator .userAgent
+});
 tick();
 setInterval(tick, 1000);
 draw();
